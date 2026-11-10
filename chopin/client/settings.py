@@ -16,18 +16,19 @@ class SpotifyConfig(BaseSettings):
     """Spotify API settings.
 
     Credentials are read from the environment, or from a `.env` file. Note that the field names are
-    the environment variable names: `client_id`, `client_secret`, ... (case insensitive).
+    the environment variable names prefixed with `SPOTIFY_`: `SPOTIFY_CLIENT_ID`,
+    `SPOTIFY_CLIENT_SECRET`, ... (case insensitive).
 
     For headless deployments, set `refresh_token` so that no interactive browser authorization is
     needed. Use `scripts/bootstrap_token.py` to obtain one.
     """
 
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=".env", env_prefix="SPOTIFY_", extra="ignore")
 
     client_id: SecretStr
     client_secret: SecretStr
     scope: str = constants.SPOTIFY_SCOPE
-    redirect_uri: str = "http://localhost:8888/callback"
+    redirect_uri: str = "http://127.0.0.1:8888/callback"
 
     requests_timeout: float = 20.0
 

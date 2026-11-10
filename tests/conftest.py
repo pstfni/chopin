@@ -9,8 +9,8 @@ from chopin.schemas.track import TrackData
 
 # Provide dummy Spotify credentials
 # so that `chopin.client.settings.Settings()` does not read the .env file during tests
-os.environ.setdefault("client_id", "test-client-id")
-os.environ.setdefault("client_secret", "test-client-secret")
+os.environ.setdefault("SPOTIFY_CLIENT_ID", "test-client-id")
+os.environ.setdefault("SPOTIFY_CLIENT_SECRET", "test-client-secret")
 
 
 def track_data(id_: str = "id") -> TrackData:

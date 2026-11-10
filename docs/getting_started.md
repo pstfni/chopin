@@ -26,7 +26,7 @@ Here is an example of a configuration for your application:
 ```md 
 Application Name: "app"
 Website: _Not needed_
-Redirect URIs: `http://localhost:8888/callback`
+Redirect URIs: `http://127.0.0.1:8888/callback`
 Bundle IDs: _Not needed_
 Android Packages: _Not needed_
 ```
@@ -34,9 +34,9 @@ Android Packages: _Not needed_
 Once your application is setup in the Spotify Web interface, you can add your credentials in the `.env` file:
 
 ```
-client_id=""
-client_secret=""
-scope="user-top-read,user-library-modify,playlist-modify-public,user-library-read,user-read-playback-state"
+SPOTIFY_CLIENT_ID=""
+SPOTIFY_CLIENT_SECRET=""
+SPOTIFY_SCOPE="user-top-read,user-library-modify,playlist-modify-public,user-library-read,user-read-playback-state"
 ```
 
 More infos about the scopes and what they do is available on the [Spotify Developer documentation](https://developer.spotify.com/documentation/general/guides/authorization/scopes/)

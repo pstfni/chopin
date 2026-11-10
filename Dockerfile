@@ -4,7 +4,7 @@
 # Run:    docker run --rm -p 8501:8501 --env-file <your env file> chopin
 #
 # Credentials are never baked into the image: they are expected at runtime, through
-# `client_id`, `client_secret` and `refresh_token` environment variables.
+# `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` and `SPOTIFY_REFRESH_TOKEN` environment variables.
 
 # --- Builder: has uv, produces the virtualenv. Discarded afterwards. ---
 FROM python:3.13-slim AS builder

@@ -2,7 +2,7 @@
 
 Run this once on a machine with a browser. It performs the interactive authorization flow and
 prints the refresh token, which can then be passed to a deployed instance through the
-`refresh_token` environment variable. Spotify refresh tokens do not expire: they only become
+`SPOTIFY_REFRESH_TOKEN` environment variable. Spotify refresh tokens do not expire: they only become
 invalid if you revoke the app's access or change your password.
 
 Usage:
@@ -31,4 +31,4 @@ if __name__ == "__main__":
     print(f"   Granted scopes: {token_info['scope']}")
     print("\nAdd this to the deployed instance's environment (keep it secret, it grants access")
     print("to your Spotify account):\n")
-    print(f"refresh_token={token_info['refresh_token']}")
+    print(f"SPOTIFY_REFRESH_TOKEN={token_info['refresh_token']}")
