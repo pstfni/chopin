@@ -48,8 +48,7 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
-          # linux/arm64 for t4g (Graviton) instances. Switch to linux/amd64 for t3.
-          platforms: linux/arm64
+          platforms: linux/amd64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
